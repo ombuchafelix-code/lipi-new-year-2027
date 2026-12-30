@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lipi ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;text-align:center;
+ background:radial-gradient(circle at top,#572044,#160d20 65%,#090711);
+ display:flex;align-items:center;justify-content:center;
+ padding:25px;
+}
+.container{max-width:650px;width:100%;padding:35px 20px}
+.heart{font-size:55px;animation:pulse 1.5s infinite}
+h1{font-size:clamp(38px,9vw,65px);margin:15px 0;color:#ffd6e7}
+p{line-height:1.8;color:#f4dce8;font-size:17px}
+.small{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#e9a9c5}
+button{
+ border:0;border-radius:30px;padding:16px 28px;
+ background:#f4a5c4;color:#321326;
+ font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px;
+}
+button:hover{background:#ffd6e7}
+#message{display:none;margin-top:30px;animation:fade 1.5s}
+#message h2{color:#ffc2dc}
+footer{margin-top:45px;color:#bd91aa;font-size:13px}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main class="container">
+ <div class="small">A little something for someone special</div>
+ <div class="heart">❤️</div>
+ <h1>Happy New Year, Lipi!</h1>
+ <p>
+  A new year is beginning, and there's someone very special
+  I wanted to welcome it with.
+ </p>
+
+ <p class="small">2027 • A new chapter</p>
+
+ <button onclick="reveal()">Open your surprise ❤️</button>
+
+ <section id="message">
+  <h2>To my favourite person...</h2>
+  <p>
+   Even though miles separate us, you have a special place
+   in my world. I wish I could be there beside you to welcome
+   this new year, but until that day comes, let this little
+   surprise remind you that you are loved and appreciated.
+  </p>
+  <p>
+   Thank you for being part of my life. May 2027 bring you
+   happiness, beautiful memories, success, and countless
+   reasons to smile.
+  </p>
+  <h2>Here's to us and everything ahead. ❤️</h2>
+  <p>With love,<br>Felix</p>
+ </section>
+
+ <footer>Made with love, across the miles. 🌙</footer>
+</main>
+<script>
+function reveal(){
+ document.getElementById("message").style.display="block";
+}
+</script>
+</body>
+</html>
