@@ -4,72 +4,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100914">
 <title>For Lipi ❤️</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;
- color:white;text-align:center;
- background:radial-gradient(circle at top,#572044,#160d20 65%,#090711);
+ min-height:100vh;
+ background:radial-gradient(ellipse at top,#55213e,#1a101e 55%,#09070d);
+ color:white;font-family:Georgia,serif;
  display:flex;align-items:center;justify-content:center;
- padding:25px;
+ text-align:center;overflow-x:hidden;padding:25px;
 }
-.container{max-width:650px;width:100%;padding:35px 20px}
-.heart{font-size:55px;animation:pulse 1.5s infinite}
-h1{font-size:clamp(38px,9vw,65px);margin:15px 0;color:#ffd6e7}
-p{line-height:1.8;color:#f4dce8;font-size:17px}
-.small{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:#e9a9c5}
+.container{width:100%;max-width:700px;padding:40px 18px;position:relative;z-index:2}
+.tag{color:#e7a8c5;letter-spacing:4px;text-transform:uppercase;font:11px Arial}
+.heart{font-size:65px;margin:25px 0;animation:pulse 1.7s infinite}
+h1{color:#ffd5e7;font-size:clamp(35px,9vw,65px);margin:20px 0;text-shadow:0 0 25px #ed8bb755}
+p{font-size:17px;line-height:1.9;color:#ead8e3}
 button{
- border:0;border-radius:30px;padding:16px 28px;
- background:#f4a5c4;color:#321326;
- font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px;
+ margin-top:28px;padding:15px 27px;border:1px solid #f5b4d0;
+ border-radius:40px;background:linear-gradient(135deg,#f4a8c6,#c86b96);
+ color:#301426;font-size:15px;font-weight:bold;cursor:pointer;
 }
-button:hover{background:#ffd6e7}
-#message{display:none;margin-top:30px;animation:fade 1.5s}
-#message h2{color:#ffc2dc}
-footer{margin-top:45px;color:#bd91aa;font-size:13px}
+button:hover{transform:scale(1.05)}
+.hidden{display:none}
+.panel{
+ margin:30px auto 0;padding:28px 20px;
+ border:1px solid #b96b9166;border-radius:20px;
+ background:#ffffff0b;animation:appear 1s ease;
+}
+.panel h2{color:#ffc5dc;margin-bottom:20px;font-size:27px}
+.panel p{margin-bottom:17px}
+.signature{color:#ffb9d5!important;font-size:21px}
+.countdown{margin-top:25px;color:#ffc5dc;font:14px Arial;letter-spacing:2px}
+footer{margin-top:40px;color:#b994a8;font:11px Arial;letter-spacing:2px}
+.floating{position:fixed;bottom:-30px;color:#f4a8c6;opacity:.4;pointer-events:none;animation:floatUp linear infinite}
 @keyframes pulse{50%{transform:scale(1.15)}}
-@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
+
 <body>
 <main class="container">
- <div class="small">A little something for someone special</div>
- <div class="heart">❤️</div>
- <h1>Happy New Year, Lipi!</h1>
- <p>
-  A new year is beginning, and there's someone very special
-  I wanted to welcome it with.
- </p>
 
- <p class="small">2027 • A new chapter</p>
+<div class="tag">A little mystery from across the miles</div>
+<div class="heart">❤️</div>
 
- <button onclick="reveal()">Open your surprise ❤️</button>
+<section id="stage1">
+<h1>Hey, you...</h1>
+<p>Someone in Kenya has a little message for you.<br>
+Someone who wanted to make your New Year special.</p>
+<button onclick="reveal()">Find out who ❤️</button>
+</section>
 
- <section id="message">
-  <h2>To my favourite person...</h2>
-  <p>
-   Even though miles separate us, you have a special place
-   in my world. I wish I could be there beside you to welcome
-   this new year, but until that day comes, let this little
-   surprise remind you that you are loved and appreciated.
-  </p>
-  <p>
-   Thank you for being part of my life. May 2027 bring you
-   happiness, beautiful memories, success, and countless
-   reasons to smile.
-  </p>
-  <h2>Here's to us and everything ahead. ❤️</h2>
-  <p>With love,<br>Felix</p>
- </section>
+<section id="stage2" class="hidden">
+<h1>It's Felix! ❤️</h1>
+<p>Yes, honey. It's me.</p>
+<p>Even though Kenya and India are miles apart,<br>
+I wanted to be part of your first moments of 2027.</p>
+<button onclick="openLetter()">Open your surprise 💌</button>
+</section>
 
- <footer>Made with love, across the miles. 🌙</footer>
+<section id="stage3" class="hidden">
+<h1>Happy New Year, Lipi!</h1>
+<p>To my favourite person in the world.</p>
+<div class="countdown" id="countdown"></div>
+
+<div class="panel">
+<h2>My dearest Lipi ❤️</h2>
+
+<p>Honey, I wish you could see yourself through my eyes for just a moment. Your beauty catches my attention, but your personality is what makes you so special to me.</p>
+
+<p>It's the little things about you, the way you talk, the way you make ordinary moments memorable, and simply the fact that you're you. I wouldn't want you to be anyone else.</p>
+
+<p>If I could choose where to be when this new year begins, I would choose to be beside you. But even with all these miles between Kenya and India, you make my world feel a little more beautiful.</p>
+
+<p>Thank you for every conversation, every smile and every moment we've shared. I hope 2027 brings you happiness, peace, success and everything your heart wishes for.</p>
+
+<p>Here's to more laughter, more memories and more beautiful moments together.</p>
+
+<p class="signature">Happy New Year, honey. ❤️<br>
+With love,<br>Felix</p>
+</div>
+</section>
+
+<footer>MADE WITH LOVE • KENYA 🇰🇪 TO INDIA 🇮🇳</footer>
 </main>
+
 <script>
 function reveal(){
- document.getElementById("message").style.display="block";
+ document.getElementById("stage1").classList.add("hidden");
+ document.getElementById("stage2").classList.remove("hidden");
 }
+function openLetter(){
+ document.getElementById("stage2").classList.add("hidden");
+ document.getElementById("stage3").classList.remove("hidden");
+}
+
+function updateCountdown(){
+ const target=new Date("2026-12-31T18:30:00Z").getTime();
+ const now=Date.now();
+ const distance=target-now;
+ const display=document.getElementById("countdown");
+
+ if(distance<=0){
+  display.textContent="✨ IT'S 2027 IN INDIA! ✨";
+  return;
+ }
+ const days=Math.floor(distance/86400000);
+ const hours=Math.floor(distance%86400000/3600000);
+ const minutes=Math.floor(distance%3600000/60000);
+ const seconds=Math.floor(distance%60000/1000);
+ display.textContent=`INDIA COUNTDOWN: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function createHeart(){
+ const heart=document.createElement("div");
+ heart.className="floating";
+ heart.textContent="♥";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=(12+Math.random()*18)+"px";
+ heart.style.animationDuration=(7+Math.random()*7)+"s";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),15000);
+}
+setInterval(createHeart,900);
 </script>
 </body>
 </html>
